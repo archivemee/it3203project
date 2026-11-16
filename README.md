@@ -1,12 +1,16 @@
 # Understanding HTTP — IT 3203 Milestone 2
 
-Open index.html to browse the site locally. Open quiz.html to start the ten-question HTTP self-assessment. The quiz runs entirely in the browser with no dependencies.
+Armani Alexander · Fall 2026
 
-- quiz.html: native text, radio, and checkbox controls, timer, and results.
-- quiz.js: answer key, ten-minute deadline, score calculation, feedback, and reset.
-- style.css: shared site layout and quiz styles.
-- how-http-works.html: messages, methods, status codes, and a cache validation example.
-- http-evolution.html, key-concepts.html, references.html, about.html: supporting lessons and project information.
-- assets/http-exchange.svg: homepage illustration.
+## Files
 
-To deploy, upload the extracted files to the root of the existing archivemee/it3203project repository. Preserve the assets directory. Commit to the branch configured for GitHub Pages and wait for its deployment to finish. Test the live Quiz link before submitting the report, source ZIP, and clickable GitHub Pages URL in D2L.
+- `index.html` — Homepage and site overview
+- `how-http-works.html` — Requests, responses, and cache validation
+- `http-evolution.html` — HTTP history and version comparison
+- `key-concepts.html` — Key HTTP terms and examples
+- `references.html` — Sources and learning resources
+- `about.html` — Author and project information
+- `quiz.html` — Timed 10-question HTTP quiz
+- `quiz.js` — Timer, grading, feedback, and reset
+- `style.css` — Shared site styles
+- `assets/http-exchange.svg` — Homepage illustration
