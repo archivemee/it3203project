@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A timed self-assessment on HTTP messages, versions, and caching.">
+  <title>HTTP Quiz | Understanding HTTP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <!-- Shared navigation uses relative paths so it also works in a GitHub Pages project. -->
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">H</span> Understanding HTTP<span class="brand-sub">A student guide to the web</span></a>
+    <nav aria-label="Main navigation"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="how-http-works.html">How HTTP works</a></li>
+    <li><a href="http-evolution.html">HTTP evolution</a></li>
+    <li><a href="key-concepts.html">Key concepts</a></li>
+    <li><a href="references.html">References</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="quiz.html" aria-current="page">Quiz</a></li>
+    </ul></nav>
+  </div></header>
+  <main id="main-content" class="quiz-main">
+    <div class="page-heading"><p class="eyebrow">Self assessment / 10 questions</p><h1>Test your HTTP knowledge</h1>
+    <p class="lead">Practice reading web requests, comparing protocol versions, and figuring out when browsers can reuse a response.</p></div>
+    <section id="quiz-intro" class="quiz-panel"><h2>Before you start</h2>
+    <p>You have 10 minutes. Each question is worth one point. Select every correct option and no incorrect options for checkbox questions. You pass with 7 out of 10. When time runs out, the quiz grades the answers you’ve entered.</p>
+    <button type="button" id="quiz-start">Start quiz</button><noscript><p>Enable JavaScript to take the quiz.</p></noscript></section>
+    <section id="quiz-clock" class="quiz-clock" hidden><strong>Time remaining</strong> <span id="countdown" role="timer">10:00</span><span id="time-alert" role="status"></span></section>
+    <section id="quiz-results" class="quiz-panel" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Quiz results</h2><p id="result-summary"></p>
+      <button type="button" id="quiz-reset">Retake quiz</button><ol id="result-list"></ol>
+    </section>
+    <!-- Use native controls for keyboard navigation and group choices with fieldsets. -->
+    <form id="quiz-form" hidden>
+<fieldset class="quiz-card"><legend>1. Which HTTP method retrieves a representation of a resource?</legend><p class="quiz-hint">Fill in the blank</p>
+<label for="q1">Your answer</label><input id="q1" name="q1" type="text" maxlength="50" autocomplete="off" spellcheck="false"></fieldset>
+<fieldset class="quiz-card"><legend>2. Which three-digit status code means Not Modified?</legend><p class="quiz-hint">Fill in the blank</p>
+<label for="q2">Your answer</label><input id="q2" name="q2" type="text" maxlength="50" autocomplete="off" spellcheck="false"></fieldset>
+<fieldset class="quiz-card"><legend>3. Which response header identifies the format of the content?</legend><p class="quiz-hint">Choose one answer</p>
+<label class="quiz-choice"><input name="q3" type="radio" value="Host"> <span>Host</span></label>
+<label class="quiz-choice"><input name="q3" type="radio" value="Content-Type"> <span>Content-Type</span></label>
+<label class="quiz-choice"><input name="q3" type="radio" value="If-None-Match"> <span>If-None-Match</span></label>
+<label class="quiz-choice"><input name="q3" type="radio" value="Accept"> <span>Accept</span></label></fieldset>
+<fieldset class="quiz-card"><legend>4. Which status code indicates that a request created a resource?</legend><p class="quiz-hint">Choose one answer</p>
+<label class="quiz-choice"><input name="q4" type="radio" value="301 Moved Permanently"> <span>301 Moved Permanently</span></label>
+<label class="quiz-choice"><input name="q4" type="radio" value="503 Service Unavailable"> <span>503 Service Unavailable</span></label>
+<label class="quiz-choice"><input name="q4" type="radio" value="201 Created"> <span>201 Created</span></label>
+<label class="quiz-choice"><input name="q4" type="radio" value="404 Not Found"> <span>404 Not Found</span></label></fieldset>
+<fieldset class="quiz-card"><legend>5. Which part of a URL is excluded from the HTTP request target?</legend><p class="quiz-hint">Choose one answer</p>
+<label class="quiz-choice"><input name="q5" type="radio" value="Path"> <span>Path</span></label>
+<label class="quiz-choice"><input name="q5" type="radio" value="Query"> <span>Query</span></label>
+<label class="quiz-choice"><input name="q5" type="radio" value="Fragment"> <span>Fragment</span></label>
+<label class="quiz-choice"><input name="q5" type="radio" value="Both path and query"> <span>Both path and query</span></label></fieldset>
+<fieldset class="quiz-card"><legend>6. Which transport does HTTP/3 use?</legend><p class="quiz-hint">Choose one answer</p>
+<label class="quiz-choice"><input name="q6" type="radio" value="TCP"> <span>TCP</span></label>
+<label class="quiz-choice"><input name="q6" type="radio" value="QUIC over UDP"> <span>QUIC over UDP</span></label>
+<label class="quiz-choice"><input name="q6" type="radio" value="UDP without QUIC"> <span>UDP without QUIC</span></label>
+<label class="quiz-choice"><input name="q6" type="radio" value="HTTP/2 over TCP"> <span>HTTP/2 over TCP</span></label></fieldset>
+<fieldset class="quiz-card"><legend>7. What is multiplexing in HTTP/2?</legend><p class="quiz-hint">Choose one answer</p>
+<label class="quiz-choice"><input name="q7" type="radio" value="Opening a separate connection for each image"> <span>Opening a separate connection for each image</span></label>
+<label class="quiz-choice"><input name="q7" type="radio" value="Sending multiple copies of the same response"> <span>Sending multiple copies of the same response</span></label>
+<label class="quiz-choice"><input name="q7" type="radio" value="Interleaving frames from multiple streams on one connection"> <span>Interleaving frames from multiple streams on one connection</span></label>
+<label class="quiz-choice"><input name="q7" type="radio" value="Storing responses in a browser cache"> <span>Storing responses in a browser cache</span></label></fieldset>
+<fieldset class="quiz-card"><legend>8. If the stored ETag no longer matches and the conditional GET otherwise succeeds, what does the server normally return?</legend><p class="quiz-hint">Choose one answer</p>
+<label class="quiz-choice"><input name="q8" type="radio" value="304 with the new body"> <span>304 with the new body</span></label>
+<label class="quiz-choice"><input name="q8" type="radio" value="200 OK with the new representation"> <span>200 OK with the new representation</span></label>
+<label class="quiz-choice"><input name="q8" type="radio" value="201 with no body"> <span>201 with no body</span></label>
+<label class="quiz-choice"><input name="q8" type="radio" value="404 because the cached version changed"> <span>404 because the cached version changed</span></label></fieldset>
+<fieldset class="quiz-card"><legend>9. Which fields are directly involved in ETag-based cache revalidation?</legend><p class="quiz-hint">Select all that apply</p>
+<label class="quiz-choice"><input name="q9" type="checkbox" value="ETag"> <span>ETag</span></label>
+<label class="quiz-choice"><input name="q9" type="checkbox" value="Content-Type"> <span>Content-Type</span></label>
+<label class="quiz-choice"><input name="q9" type="checkbox" value="If-None-Match"> <span>If-None-Match</span></label>
+<label class="quiz-choice"><input name="q9" type="checkbox" value="Host"> <span>Host</span></label></fieldset>
+<fieldset class="quiz-card"><legend>10. Which protections does HTTPS provide in transit?</legend><p class="quiz-hint">Select all that apply</p>
+<label class="quiz-choice"><input name="q10" type="checkbox" value="Confidentiality"> <span>Confidentiality</span></label>
+<label class="quiz-choice"><input name="q10" type="checkbox" value="Guaranteed trustworthiness of a site’s content"> <span>Guaranteed trustworthiness of a site’s content</span></label>
+<label class="quiz-choice"><input name="q10" type="checkbox" value="Integrity"> <span>Integrity</span></label>
+<label class="quiz-choice"><input name="q10" type="checkbox" value="Server authentication"> <span>Server authentication</span></label></fieldset>
+      <button type="submit">Submit quiz</button>
+    </form>
+  </main>
+  <footer class="site-footer"><div><p><strong>Understanding HTTP</strong><br>Armani Alexander · IT 3203 · Fall 2026</p><p>This website is a class project for <a href="https://ksuweb.github.io/IT3203/">IT 3203 at Kennesaw State University</a>.</p><a href="#main-content">Back to top ↑</a></div></footer>
+</body>
+</html>

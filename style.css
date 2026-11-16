@@ -64,3 +64,26 @@ dd { margin:7px 0 24px; }
 .skip-link:focus { top:10px; }
 @media(max-width:720px) { .header-inner { padding:20px 22px 0; } nav ul { gap:0 18px; } nav a { font-size:.82rem; padding-bottom:9px; } #main-content { padding:35px 22px 50px; } .hero-grid,.two-column { grid-template-columns:1fr; gap:20px; } h2 { font-size:1.55rem; } th,td { padding:10px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Quiz controls reuse the palette of the lessons. Keep the timer visible while reading. */
+#main-content.quiz-main { max-width: 940px; }
+.quiz-panel, .quiz-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+.quiz-card { margin: 20px 0 30px; min-width: 0; }
+.quiz-card legend { padding: 0 7px; font-weight: 700; }
+.quiz-hint { color: var(--muted); font-size: .9rem; }
+.quiz-choice { display: flex; gap: 10px; padding: 8px 0; align-items: baseline; cursor: pointer; }
+.quiz-choice input { accent-color: var(--accent); }
+.quiz-card input[type="text"] { display: block; width: min(100%, 23rem); padding: 9px 12px; border: 1px solid #6d878a; border-radius: 5px; font: inherit; }
+.quiz-main button { background: var(--accent); color: white; font: inherit; font-weight: 650; border: 0; border-radius: 5px; padding: 9px 17px; cursor: pointer; }
+.quiz-main button:hover { background: #064a51; }
+.quiz-main :is(button, input):focus-visible { outline: 3px solid #ab4d25; outline-offset: 3px; }
+.quiz-clock { position: sticky; top: 0; z-index: 1; background: #edf5f4; border: 1px solid #bad3d2; border-radius: 7px; padding: 8px 16px; margin: 0 0 24px; }
+#countdown { margin-left: .6em; font-variant-numeric: tabular-nums; }
+#time-alert { color: #862921; margin-left: .65em; }
+#result-list { padding-left: 1.6em; }
+#result-list li { border-top: 1px solid var(--line); margin-top: 14px; padding: 10px 0 0; }
+#result-list li p { color: var(--ink); overflow-wrap: anywhere; }
+.is-correct { color: #166139; }
+.is-incorrect { color: #a12720; }
+#result-summary { font-size: 1.15rem; font-weight: 700; }
+@media (max-width: 480px) { .quiz-panel, .quiz-card { padding: 15px; } }
