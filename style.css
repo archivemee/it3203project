@@ -1,4 +1,4 @@
-/* One shared stylesheet keeps all six pages consistent. */
+/* One shared stylesheet keeps all seven pages consistent. */
 /* Element selectors establish the base typography and document spacing. */
 :root { --ink:#172b3a; --muted:#526573; --accent:#086b70; --paper:#fafaf7; --line:#d4dfdf; }
 * { box-sizing:border-box; }
@@ -62,7 +62,6 @@ dd { margin:7px 0 24px; }
 .site-footer p { margin:0; max-width:420px; }
 .skip-link { position:absolute; top:-100px; left:15px; background:white; padding:10px; z-index:2; }
 .skip-link:focus { top:10px; }
-@media(max-width:720px) { .header-inner { padding:20px 22px 0; } nav ul { gap:0 18px; } nav a { font-size:.82rem; padding-bottom:9px; } #main-content { padding:35px 22px 50px; } .hero-grid,.two-column { grid-template-columns:1fr; gap:20px; } h2 { font-size:1.55rem; } th,td { padding:10px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
 /* Quiz controls reuse the palette of the lessons. Keep the timer visible while reading. */
@@ -86,4 +85,56 @@ dd { margin:7px 0 24px; }
 .is-correct { color: #166139; }
 .is-incorrect { color: #a12720; }
 #result-summary { font-size: 1.15rem; font-weight: 700; }
-@media (max-width: 480px) { .quiz-panel, .quiz-card { padding: 15px; } }
+
+/* Responsive foundations: prevent grid children and long content widening the page. */
+html { font-size: 100%; scroll-padding-top: 5rem; }
+body { overflow-wrap: anywhere; }
+main, section, .hero-grid > *, .two-column > *, fieldset { min-width: 0; }
+.hero-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); }
+.two-column { grid-template-columns: repeat(2,minmax(0,1fr)); }
+img { width: auto; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+nav a { min-height: 44px; display: flex; align-items: center; }
+.brand-sub, nav a, .eyebrow, figcaption, .sources { font-size: .875rem; }
+.table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+table { min-width: 36rem; }
+pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.quiz-choice { min-height: 44px; align-items: flex-start; }
+.quiz-choice input { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 6px; }
+.quiz-card legend { max-width: 100%; }
+.quiz-card input[type="text"] { font-size: 1rem; min-height: 44px; }
+.quiz-main button { min-height: 44px; }
+#quiz-clock { scroll-margin-top: 1rem; }
+#result-title { scroll-margin-top: 2rem; }
+
+/* Tablet / compact desktop: stack reading columns and retain full navigation. */
+@media (max-width: 60rem) {
+  .hero-grid, .two-column { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-grid figure { max-width: 42rem; }
+  #main-content { padding: 2.5rem 1.5rem 3.5rem; }
+  .header-inner { padding: 1.5rem 1.5rem 0; }
+  nav ul { gap: 0 1.25rem; }
+  .site-footer > div { padding: 1.5rem; }
+}
+
+/* Phone: predictable two-column touch menu and comfortable form spacing. */
+@media (max-width: 40rem) {
+  h1 { font-size: clamp(2rem, 8vw, 2.7rem); }
+  h2 { font-size: 1.5rem; }
+  body { font-size: 1rem; }
+  .lead { font-size: 1.0625rem; }
+  .header-inner { padding: 1rem 1rem 0; }
+  nav ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 .75rem; }
+  nav a { padding: .5rem .25rem; font-size: .9375rem; }
+  #main-content { padding: 2rem 1rem 3rem; }
+  .page-heading { padding-bottom: 1.5rem; }
+  section { padding: 1.5rem 0; }
+  .quiz-panel, .quiz-card { padding: 1rem; }
+  .quiz-card legend { font-size: 1rem; }
+  .quiz-main button { width: 100%; }
+  .quiz-clock { font-size: .9375rem; padding: .5rem .75rem; }
+  #time-alert { display: block; margin-left: 0; }
+  th, td { padding: .625rem .75rem; }
+  .site-footer > div { display: block; padding: 1.5rem 1rem; }
+  .site-footer p { margin-bottom: 1rem; }
+}

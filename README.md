@@ -1,4 +1,4 @@
-# Understanding HTTP — IT 3203 Milestone 2
+# Understanding HTTP — IT 3203 Milestone 3
 
 Armani Alexander · Fall 2026
 

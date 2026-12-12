@@ -135,3 +135,11 @@ byId("quiz-reset").addEventListener("click", () => {
   byId("quiz-intro").hidden = false;
   byId("quiz-start").focus();
 });
+
+// Mobile browsers may suspend timers. Recheck the deadline when the page returns.
+document.addEventListener("visibilitychange", () => {
+  if (active && !document.hidden) tick();
+});
+window.addEventListener("pageshow", () => {
+  if (active) tick();
+});
